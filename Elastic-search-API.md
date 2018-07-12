@@ -39,6 +39,12 @@ PUT http://localhost:9200/emojis-world
 }
 ```
 
+### File emplacement 
+
+```shell
+/usr/local/etc/elasticsearch/analysis
+```
+
 ## Update synonyms file
 
 ```shell
@@ -53,12 +59,6 @@ PUT http://localhost:9200/emojis-world/_settings
         "analysis.filter.synonym_filter.synonyms_path" : "analysis/synonym.txt"
     }
 }
-```
-
-### File emplacement 
-
-```shell
-/usr/local/etc/elasticsearch/analysis
 ```
 
 ## Search
