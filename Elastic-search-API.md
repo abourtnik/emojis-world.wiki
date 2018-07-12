@@ -55,6 +55,12 @@ PUT http://localhost:9200/emojis-world/_settings
 }
 ```
 
+### File emplacement 
+
+```shell
+/usr/local/etc/elasticsearch/analysis
+```
+
 ## Search
 
 ```shell
