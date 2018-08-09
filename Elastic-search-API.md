@@ -14,7 +14,7 @@ PUT http://localhost:9200/emojis-world
                 "filter" : {
                     "synonym_filter" : {
                         "type" : "synonym",
-                        "synonyms_path" : "analysis/synonym.txt"
+                        "synonyms_path" : "analysis/synonyms.txt"
                     }
                 },
                 "analyzer" : {
@@ -41,8 +41,16 @@ PUT http://localhost:9200/emojis-world
 
 ### File emplacement 
 
+#### Local
+
 ```shell
-/usr/local/etc/elasticsearch/analysis
+/usr/local/etc/elasticsearch/analysis/synonyms.txt
+```
+
+#### Production
+
+```shell
+/etc/elasticsearch/analysis/synonym.txt
 ```
 
 ## Update synonyms file
@@ -56,7 +64,7 @@ PUT http://localhost:9200/emojis-world/_settings
 ```shell
 {
     "index" : {
-        "analysis.filter.synonym_filter.synonyms_path" : "analysis/synonym.txt"
+        "analysis.filter.synonym_filter.synonyms_path" : "analysis/synonyms.txt"
     }
 }
 ```
@@ -94,12 +102,25 @@ POST http://localhost:9200/emojis-world/emojis/_bulk
 {"emoji": "😼", "name": "cat face with wry smile"}
 {"index":{}}
 {"emoji": "😊", "name": "smiling face with smiling eyes"}
+
 ```
+**_Dont forget blanck line at end_**
+
 
 ## Close & open index
 
 ```shell
 POST http://localhost:9200/emojis-world/_open
+```
+
+```shell
+POST http://localhost:9200/emojis-world/_close
+```
+
+## Remove index
+
+```shell
+DELETE http://localhost:9200/emojis-world/
 ```
 
 
