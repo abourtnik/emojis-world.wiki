@@ -50,15 +50,16 @@ PUT http://localhost:9200/emojis-world
 #### Production
 
 ```shell
-/etc/elasticsearch/analysis/synonym.txt
+/etc/elasticsearch/analysis/synonyms.txt
 ```
 
 ## Update synonyms file
 
+<a href="#close-&-open-index">**_Close and open index for this request !!! _**</a>
+
 ```shell
 PUT http://localhost:9200/emojis-world/_settings
 ```
-
 ### Body
 
 ```shell
