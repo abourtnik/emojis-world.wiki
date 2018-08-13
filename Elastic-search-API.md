@@ -55,7 +55,7 @@ PUT http://localhost:9200/emojis-world
 
 ## Update synonyms file
 
-<a href="#close-&-open-index">**_Close and open index for this request !!! _**</a>
+<a href="#close--open-index">**_Close and open index for this request !!! _**</a>
 
 ```shell
 PUT http://localhost:9200/emojis-world/_settings
