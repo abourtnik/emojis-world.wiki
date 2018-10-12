@@ -2,9 +2,7 @@
 server {
 
 	listen 80;
-
 	server_name api.emojisworld.io;
-
 	root /home/anton/www/api.emojisworld.io;
 
 	# Logs
@@ -21,11 +19,18 @@ server {
 	# All files begin by .
 
 	location ~ /\. {
-
 		deny all;
 		access_log off;
 		log_not_found off;
 	}
+        
+        # Favicon
+
+        location ~ ^/(favicon.ico) {
+               root /home/anton/www/api.emojisworld.io/v1;
+        }
+
+        # API versions
 
 	location /v1 {
                 proxy_pass http://localhost:3000;
@@ -51,14 +56,12 @@ server {
 }
 
 
-# Redirect to https version
+# HTTPS version
 
 server {
 
     listen 443 ssl;
-
     server_name  api.emojisworld.io;
-
     root /home/anton/www/api.emojisworld.io;
 
     # Logs
@@ -75,11 +78,18 @@ server {
     # All files begin by .
 
     location ~ /\. {
-
         deny all;
         access_log off;
         log_not_found off;
     }
+
+     # Favicon
+
+     location ~ ^/(favicon.ico) {
+        root /home/anton/www/api.emojisworld.io/v1;
+     }
+
+    # API versions
 
     location /v1 {
         proxy_pass http://localhost:3000;
