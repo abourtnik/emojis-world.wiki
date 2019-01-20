@@ -52,7 +52,7 @@ server {
                 proxy_cache_bypass $http_upgrade;
         }
 
-	return 301 https://api.emojisworld.io;	
+	return 301 https://api.emojisworld.io$request_uri;	
 }
 
 
