@@ -1,4 +1,13 @@
 ```
+
+upstream api_emojisworld_v1 {
+        server localhost:3000;
+}
+
+upstream api_emojisworld_v2 {
+        server localhost:3001;
+}
+
 server {
 
 	listen 80;
@@ -19,7 +28,7 @@ server {
 	# All files begin by .
 
 	location ~ /\. {
-		deny all;
+	        deny all;
 		access_log off;
 		log_not_found off;
 	}
@@ -33,7 +42,7 @@ server {
         # API versions
 
 	location /v1 {
-                proxy_pass http://localhost:3000;
+                proxy_pass http://api_emojisworld_v1;
                 proxy_http_version 1.1;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection 'upgrade';
@@ -43,7 +52,7 @@ server {
         }
 
 	location /v2 {
-                proxy_pass http://localhost:3001;
+                proxy_pass http://api_emojisworld_v2;
                 proxy_http_version 1.1;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection 'upgrade';
@@ -92,7 +101,7 @@ server {
     # API versions
 
     location /v1 {
-        proxy_pass http://localhost:3000;
+        proxy_pass http://api_emojisworld_v1;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -102,7 +111,7 @@ server {
     }
 
     location /v2 {
-        proxy_pass http://localhost:3001;
+        proxy_pass http://api_emojisworld_v2;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
