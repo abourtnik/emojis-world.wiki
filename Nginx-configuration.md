@@ -1,11 +1,11 @@
 ```
 
 upstream api_emojisworld_v1 {
-        server localhost:3000;
+        server localhost:8081;
 }
 
 upstream api_emojisworld_v2 {
-        server localhost:3001;
+        server localhost:8082;
 }
 
 server {
