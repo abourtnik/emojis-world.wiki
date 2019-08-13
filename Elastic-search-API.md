@@ -19,7 +19,7 @@ PUT http://localhost:9200/emojis-world
                 },
                 "analyzer" : {
                     "synonym_analyzer" : {
-                        "tokenizer" : "standard",
+                        "tokenizer" : "whitespace",
                         "filter" : ["lowercase", "synonym_filter"] 
                     }
                 }
