@@ -55,6 +55,8 @@ PUT http://localhost:9200/emojis-world
 
 ## Update synonyms file
 
+Copy new synonyms.txt file to `elasticsearch/analysis/synonyms.txt`
+
 <a href="#close--open-index">**_Close and open index for this request !!! _**</a>
 
 ```shell
